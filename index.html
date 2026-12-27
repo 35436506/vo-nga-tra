@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quản lý căng thẳng, năng lượng và sức khỏe - Vô Ngã Trà</title>
+<meta property="og:title" content="Quản lý căng thẳng, năng lượng và sức khỏe - Vô Ngã Trà">
+<meta property="og:description" content="Chia sẻ trà đàm Vô Ngã Trà - Thư Nguyễn">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500..800;1,500..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#1f2a22;overflow:hidden;font-family:'Nunito Sans',Arial,sans-serif}
+:root{--paper:#F4EEDD;--paper2:#EDE5CE;--card:#FBF8EE;--green:#2F4A3A;--green2:#3E5E49;--leaf:#8FA77A;--mint:#DCE5CF;--clay:#A4502B;--gold:#B8893A;--ink:#2B2620;--soft:#5E5646;--line:#CFC5A6}
+section{box-sizing:border-box;padding:128px 128px 160px;background:var(--paper);--bg:var(--paper);color:var(--ink);font-family:'Nunito Sans',Arial,sans-serif;font-size:28px;line-height:1.4}
+section.alt{background:var(--paper2);--bg:var(--paper2)}
+section.dark{background:var(--green);--bg:var(--green);color:#F4EEDD}
+.frame{position:absolute;left:36px;top:36px;width:1848px;height:1008px;box-sizing:border-box;border:4px solid var(--green);border-radius:28px;box-shadow:inset 0 0 0 10px var(--bg),inset 0 0 0 12px var(--leaf)}
+.dark .frame{border-color:var(--leaf)}
+h1.hero{margin:0;font-family:'EB Garamond',Georgia,serif;font-weight:700;font-size:96px;line-height:1.08;color:var(--green)}
+h2.title{margin:0;font-family:'EB Garamond',Georgia,serif;font-weight:700;font-size:64px;line-height:1.1;color:var(--green)}
+p.eyebrow{margin:0 0 16px;font-size:24px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--clay)}
+p.body{margin:0;font-size:28px;line-height:1.4;color:var(--soft)}
+p.lead{margin:0;font-size:40px;line-height:1.25;color:var(--ink)}
+p.big{margin:0;font-family:'EB Garamond',Georgia,serif;font-weight:700;font-size:120px;line-height:1;color:var(--clay)}
+p.q{margin:0;font-family:'EB Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:40px;line-height:1.25;color:var(--green)}
+p.name{margin:0 0 6px;font-family:'EB Garamond',Georgia,serif;font-weight:700;font-size:40px;line-height:1.1;color:var(--green)}
+.rule{width:160px;height:4px;border-radius:2px;background:var(--gold);margin:24px 0 32px}
+.card{box-sizing:border-box;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:36px 44px}
+.card h3{margin:0 0 12px;font-family:'EB Garamond',Georgia,serif;font-weight:700;font-size:44px;line-height:1.15;color:var(--green)}
+.card p.body{font-size:32px}
+.card.deep{background:var(--green);border-color:var(--green)}
+.card.deep h3{color:#F4EEDD}
+.card.deep p.body{color:#DCE5CF}
+.card.deep p.eyebrow{color:#E0956F}
+.dark h2.title{color:#F4EEDD}
+.dark p.eyebrow{color:#E0B07A}
+.dark p.body{color:#DCE5CF}
+.dark p.lead{color:#F4EEDD}
+.dark .card{background:var(--green2);border-color:#5C7B63}
+.dark .card h3{color:#F4EEDD}
+.dark p.q{color:#F4EEDD}
+.pill{display:inline-block;padding:6px 22px;border-radius:999px;background:var(--mint);color:var(--green);font-size:24px;font-weight:700;line-height:1.3}
+.pill.clay{background:#F0D9C8;color:var(--clay)}
+.row{display:flex;gap:32px}
+.row>.card{flex:1}
+.col{display:flex;flex-direction:column;gap:24px}
+.no{flex:none;width:80px;height:80px;border-radius:50%;background:var(--clay);color:#FBF8EE;display:flex;align-items:center;justify-content:center;font-family:'EB Garamond',Georgia,serif;font-weight:700;font-size:44px;line-height:1}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between;font-size:24px;line-height:1;color:var(--soft)}
+.dark .foot{color:#BFD0B8}
+.coverL{width:880px;height:792px;display:flex;flex-direction:column;justify-content:space-between}
+.art{position:absolute;left:1026px;top:150px;width:766px;height:726px;border-radius:28px;overflow:hidden;border:3px solid var(--green);box-sizing:border-box}
+.bars{display:flex;align-items:flex-end;gap:40px;height:260px}
+.barwrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+.barwrap p{margin:0;font-size:24px;line-height:1.2;text-align:center;color:#DCE5CF}
+.bar{width:150px;border-radius:16px 16px 0 0;background:var(--leaf)}
+.arrow{align-self:center;font-family:'EB Garamond',Georgia,serif;font-size:64px;line-height:1;color:var(--clay)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.rise{animation:rise .7s ease-out both;animation-delay:calc(var(--i,0)*120ms)}
+@keyframes grow{from{transform:scaleY(0)}}
+.bar{transform-origin:50% 100%;animation:grow .9s ease-out both;animation-delay:calc(.3s + var(--i,0)*.3s)}
+@keyframes ruleGrow{from{transform:scaleX(0)}}
+.rule{transform-origin:0 50%;animation:ruleGrow .8s ease-out .3s both}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+.pill{animation:pop .5s ease-out .5s both}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.arrow{animation:pulse 2.4s ease-in-out 1.6s infinite}
+
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#stage section{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;display:none}
+#stage section.active{display:block}
+#stage aside{display:none}
+#ui{position:fixed;right:16px;bottom:12px;display:flex;gap:8px;align-items:center;color:#DCE5CF;font:600 14px 'Nunito Sans',Arial,sans-serif;opacity:.55;transition:opacity .2s}
+#ui:hover{opacity:1}
+#ui button{background:#2F4A3A;color:#F4EEDD;border:1px solid #5C7B63;border-radius:8px;width:34px;height:30px;font-size:16px;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="stage">
+<section id="cover">
+<div class="frame"></div>
+<div class="coverL">
+<div>
+<p class="eyebrow rise" style="--i:0">Vô Ngã Trà · Trà đàm · 27/12/2026</p>
+<h1 class="hero rise" style="--i:1">Quản lý căng thẳng, năng lượng và sức khỏe</h1>
+<div class="rule"></div>
+<p class="lead rise" style="--i:2">Những điều em định thử, từng chút một</p>
+</div>
+<div class="rise" style="--i:3">
+<p class="name">Thư Nguyễn</p>
+<p class="body">Chia sẻ trong vòng tròn học hỏi · khoảng 15 phút</p>
+</div>
+</div>
+<div class="art">
+<svg viewBox="0 0 760 720" width="760" height="720" aria-label="Tranh sơn thủy: núi đá trong sương, ấm trà đất nung và hai chén trà đặt trên mỏm đá" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E7C4"/><stop offset="1" stop-color="#E9D7AE"/></linearGradient>
+<linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4EEDD" stop-opacity="0"/><stop offset="1" stop-color="#F4EEDD" stop-opacity=".9"/></linearGradient>
+</defs>
+<rect width="760" height="720" fill="url(#sky)"/>
+<circle cx="580" cy="190" r="92" fill="#E7B98A" opacity=".45"><animate attributeName="r" values="92;100;92" dur="6s" repeatCount="indefinite"/></circle>
+<circle cx="580" cy="190" r="46" fill="#D9784A"><animate attributeName="r" values="46;49;46" dur="6s" repeatCount="indefinite"/></circle>
+<path d="M0 340 L90 280 150 320 230 240 300 310 380 260 460 330 560 270 660 330 760 290 V540 H0Z" fill="#BFC9AE" opacity=".85"/>
+<path d="M140 540 L165 310 L182 200 L210 178 L232 208 L252 340 L282 540Z" fill="#7F9570"/>
+<path d="M330 540 L352 370 L372 262 L396 244 L412 280 L428 410 L460 540Z" fill="#6E8761"/>
+<ellipse cx="198" cy="190" rx="30" ry="13" fill="#47663F"/>
+<ellipse cx="386" cy="252" rx="24" ry="10" fill="#47663F"/>
+<rect x="0" y="330" width="760" height="230" fill="url(#mist)"/>
+<g fill="#F4EEDD" opacity=".6"><ellipse cx="160" cy="430" rx="150" ry="16"><animateTransform attributeName="transform" type="translate" values="-40 0;60 0;-40 0" dur="14s" repeatCount="indefinite"/></ellipse><ellipse cx="560" cy="476" rx="170" ry="18"><animateTransform attributeName="transform" type="translate" values="50 0;-60 0;50 0" dur="17s" repeatCount="indefinite"/></ellipse><ellipse cx="330" cy="380" rx="120" ry="12"><animateTransform attributeName="transform" type="translate" values="30 0;-50 0;30 0" dur="19s" repeatCount="indefinite"/></ellipse></g>
+<path d="M0 720 V568 C120 528 260 548 360 568 C470 588 560 548 760 578 V720Z" fill="#5E5242"/>
+<path d="M0 568 C120 528 260 548 360 568 C470 588 560 548 760 578 V594 C560 566 470 606 360 586 C260 566 120 546 0 586Z" fill="#7A6A52"/>
+<g><animateTransform attributeName="transform" type="rotate" values="-1.5 760 30;1.5 760 30;-1.5 760 30" dur="7s" repeatCount="indefinite"/><path d="M760 30 C700 50 650 82 598 124" fill="none" stroke="#5E4A33" stroke-width="8" stroke-linecap="round"/>
+<g fill="#5F8A4A"><ellipse cx="716" cy="52" rx="40" ry="12" transform="rotate(-18 716 52)"/><ellipse cx="672" cy="82" rx="40" ry="12" transform="rotate(28 672 82)"/><ellipse cx="632" cy="108" rx="38" ry="11" transform="rotate(-8 632 108)"/></g>
+<g fill="#7BA05B"><ellipse cx="742" cy="78" rx="34" ry="10" transform="rotate(40 742 78)"/><ellipse cx="690" cy="112" rx="34" ry="10" transform="rotate(62 690 112)"/><ellipse cx="620" cy="140" rx="32" ry="10" transform="rotate(30 620 140)"/></g></g>
+<path d="M432 486 C380 474 372 548 436 546" fill="none" stroke="#A4502B" stroke-width="14" stroke-linecap="round"/>
+<path d="M604 490 C648 470 672 444 690 432 L700 448 C682 460 666 492 612 526Z" fill="#A4502B"/>
+<ellipse cx="520" cy="502" rx="98" ry="70" fill="#A4502B"/>
+<ellipse cx="520" cy="440" rx="52" ry="13" fill="#8C4222"/>
+<circle cx="520" cy="424" r="10" fill="#8C4222"/>
+<path d="M450 496 C470 470 570 470 590 496" fill="none" stroke="#C37B52" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+<path d="M214 524 H306 C306 566 286 586 260 586 C234 586 214 566 214 524Z" fill="#DCE5CF" stroke="#8FA77A" stroke-width="4"/>
+<ellipse cx="260" cy="524" rx="46" ry="9" fill="#C9922E"/>
+<path d="M334 544 H416 C416 580 398 598 375 598 C352 598 334 580 334 544Z" fill="#DCE5CF" stroke="#8FA77A" stroke-width="4"/>
+<ellipse cx="375" cy="544" rx="41" ry="8" fill="#C9922E"/>
+<g fill="#5F7A44"><ellipse cx="190" cy="600" rx="18" ry="7" transform="rotate(-30 190 600)"/><ellipse cx="450" cy="610" rx="18" ry="7" transform="rotate(25 450 610)"/><ellipse cx="640" cy="590" rx="20" ry="7" transform="rotate(-20 640 590)"/><ellipse cx="662" cy="602" rx="16" ry="6" transform="rotate(35 662 602)"/></g>
+<g fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity=".7">
+<path d="M692 424 C672 394 708 374 688 342"><animate attributeName="opacity" values="0;.8;0" dur="4s" begin="0s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 8;0 -16" dur="4s" begin="0s" repeatCount="indefinite"/></path>
+<path d="M260 504 C244 478 276 462 260 436"><animate attributeName="opacity" values="0;.8;0" dur="4s" begin="1.3s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 8;0 -16" dur="4s" begin="1.3s" repeatCount="indefinite"/></path>
+<path d="M375 524 C359 498 391 482 375 456"><animate attributeName="opacity" values="0;.8;0" dur="4s" begin="2.6s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 8;0 -16" dur="4s" begin="2.6s" repeatCount="indefinite"/></path>
+</g>
+<ellipse rx="10" ry="4" fill="#7BA05B" opacity="0"><animateMotion path="M640 130 C600 220 690 300 620 420" dur="10s" repeatCount="indefinite" rotate="auto"/><animate attributeName="opacity" values="0;.9;.9;0" dur="10s" repeatCount="indefinite"/></ellipse>
+<ellipse rx="9" ry="3.5" fill="#B8893A" opacity="0"><animateMotion path="M700 110 C740 200 660 290 710 400" dur="10s" begin="5s" repeatCount="indefinite" rotate="auto"/><animate attributeName="opacity" values="0;.9;.9;0" dur="10s" begin="5s" repeatCount="indefinite"/></ellipse>
+</svg>
+</div>
+<aside>0:00-0:30. Chào mọi người, nói chậm. “Em xin dùng một chén trà để nói về chuyện rất đời thường: làm sao vừa làm việc chính, vừa học, vừa theo đuổi điều mình thích mà không cạn sức.”</aside>
+</section>
+<section id="gioi-thieu">
+<div class="frame"></div>
+<svg viewBox="0 0 240 300" width="240" height="300" data-alt="decorative" style="position:absolute;left:1596px;top:56px" xmlns="http://www.w3.org/2000/svg">
+<g><animateTransform attributeName="transform" type="rotate" values="-2.5 236 4;2.5 236 4;-2.5 236 4" dur="7s" repeatCount="indefinite"/>
+<path d="M240 6 C190 20 150 52 112 98" fill="none" stroke="#7A6A52" stroke-width="5" stroke-linecap="round"/>
+<g fill="#8FA77A"><ellipse cx="204" cy="22" rx="30" ry="9" transform="rotate(-20 204 22)"/><ellipse cx="168" cy="46" rx="30" ry="9" transform="rotate(28 168 46)"/><ellipse cx="136" cy="72" rx="28" ry="8" transform="rotate(-12 136 72)"/><ellipse cx="116" cy="98" rx="26" ry="8" transform="rotate(40 116 98)"/></g>
+<g fill="#5F8A4A"><ellipse cx="222" cy="44" rx="26" ry="8" transform="rotate(42 222 44)"/><ellipse cx="186" cy="72" rx="26" ry="8" transform="rotate(62 186 72)"/><ellipse cx="150" cy="94" rx="24" ry="8" transform="rotate(30 150 94)"/></g>
+</g>
+<ellipse rx="10" ry="4" fill="#8FA77A" opacity="0"><animateMotion path="M150 100 C120 160 190 200 140 290" dur="9s" begin="0s" repeatCount="indefinite" rotate="auto"/><animate attributeName="opacity" values="0;.9;.9;0" dur="9s" begin="0s" repeatCount="indefinite"/></ellipse>
+<ellipse rx="9" ry="3.5" fill="#B8893A" opacity="0"><animateMotion path="M190 80 C230 150 170 220 200 290" dur="9s" begin="4.5s" repeatCount="indefinite" rotate="auto"/><animate attributeName="opacity" values="0;.9;.9;0" dur="9s" begin="4.5s" repeatCount="indefinite"/></ellipse>
+</svg>
+<p class="eyebrow rise" style="--i:0">Em là Thư</p>
+<h2 class="title rise" style="--i:1">Ba nhịp sống trong một ngày</h2>
+<div class="rule"></div>
+<div class="row" style="margin-bottom:32px">
+<div class="card rise" style="--i:2"><span class="pill">Việc chính</span><h3 style="margin-top:20px">Công việc</h3><p class="body">Mua sắm và phân tích dữ liệu tại một công ty xây dựng ở Anh.</p></div>
+<div class="card rise" style="--i:3"><span class="pill">Học tập</span><h3 style="margin-top:20px">Chứng chỉ</h3><p class="body">Các chứng chỉ chuyên môn em đang theo song song với công việc.</p></div>
+<div class="card rise" style="--i:4"><span class="pill">Đam mê</span><h3 style="margin-top:20px">Việc em thích</h3><p class="body">Những việc em làm thêm vì yêu thích, không vì bắt buộc.</p></div>
+</div>
+<div class="card deep rise" style="--i:5"><p class="eyebrow">Lời nói trước</p><p class="lead" style="color:#F4EEDD">Em chia sẻ điều em đang <i>định thử</i>, không phải điều đã hoàn hảo.</p></div>
+<div class="foot"><span>Vô Ngã Trà · Trà đàm</span><span>Thư Nguyễn</span></div>
+<aside>0:30-1:30. Giới thiệu ngắn: ba nhịp sống cùng lúc. Nói rõ em hay làm tốt nhưng hay ép mình xong sớm và hoàn hảo nên dễ căng. Vì thế hôm nay em chia sẻ điều em định thử và mong nghe cách của mọi người. Chuyển ý: “Trước hết em muốn bắt đầu bằng một hình ảnh.”</aside>
+</section>
+<section id="chen-tran" class="alt">
+<div class="frame"></div>
+<svg viewBox="0 0 240 300" width="240" height="300" data-alt="decorative" style="position:absolute;left:1596px;top:56px" xmlns="http://www.w3.org/2000/svg">
+<g><animateTransform attributeName="transform" type="rotate" values="-2.5 236 4;2.5 236 4;-2.5 236 4" dur="7s" repeatCount="indefinite"/>
+<path d="M240 6 C190 20 150 52 112 98" fill="none" stroke="#7A6A52" stroke-width="5" stroke-linecap="round"/>
+<g fill="#8FA77A"><ellipse cx="204" cy="22" rx="30" ry="9" transform="rotate(-20 204 22)"/><ellipse cx="168" cy="46" rx="30" ry="9" transform="rotate(28 168 46)"/><ellipse cx="136" cy="72" rx="28" ry="8" transform="rotate(-12 136 72)"/><ellipse cx="116" cy="98" rx="26" ry="8" transform="rotate(40 116 98)"/></g>
+<g fill="#5F8A4A"><ellipse cx="222" cy="44" rx="26" ry="8" transform="rotate(42 222 44)"/><ellipse cx="186" cy="72" rx="26" ry="8" transform="rotate(62 186 72)"/><ellipse cx="150" cy="94" rx="24" ry="8" transform="rotate(30 150 94)"/></g>
+</g>
+<ellipse rx="10" ry="4" fill="#8FA77A" opacity="0"><animateMotion path="M150 100 C120 160 190 200 140 290" dur="9s" begin="0s" repeatCount="indefinite" rotate="auto"/><animate attributeName="opacity" values="0;.9;.9;0" dur="9s" begin="0s" repeatCount="indefinite"/></ellipse>
+<ellipse rx="9" ry="3.5" fill="#B8893A" opacity="0"><animateMotion path="M190 80 C230 150 170 220 200 290" dur="9s" begin="4.5s" repeatCount="indefinite" rotate="auto"/><animate attributeName="opacity" values="0;.9;.9;0" dur="9s" begin="4.5s" repeatCount="indefinite"/></ellipse>
+</svg>
+<div class="row" style="gap:64px;align-items:center;height:792px">
+<div style="flex:none;width:560px">
+<svg viewBox="0 0 560 520" width="560" height="520" aria-label="Chén trà đầy tới miệng, nước trà tràn ra đĩa lót" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="280" cy="446" rx="215" ry="36" fill="#DCE5CF" stroke="#8FA77A" stroke-width="4"/>
+<ellipse cx="290" cy="456" rx="150" ry="18" fill="#C9922E" opacity=".6"><animate attributeName="rx" from="40" to="150" dur="2s" begin="1.8s" fill="freeze"/></ellipse>
+<path d="M430 290 C510 280 510 372 424 372" fill="none" stroke="#2F4A3A" stroke-width="12" stroke-linecap="round"/>
+<path d="M130 252 H430 C430 362 380 432 280 432 C180 432 130 362 130 252Z" fill="#FBF8EE" stroke="#2F4A3A" stroke-width="6"/>
+<path d="M138 252 C170 206 390 206 422 252Z" fill="#C9922E"/>
+<ellipse cx="280" cy="252" rx="150" ry="26" fill="#C9922E" stroke="#2F4A3A" stroke-width="6"/>
+<path d="M420 254 C442 292 438 344 426 388" fill="none" stroke="#C9922E" stroke-width="10" stroke-linecap="round" stroke-dasharray="300"><animate attributeName="stroke-dashoffset" from="300" to="0" dur="1.6s" begin="0.4s" fill="freeze"/></path>
+<g fill="none" stroke="#8FA77A" stroke-width="6" stroke-linecap="round"><path d="M240 190 C224 164 256 148 240 120"><animate attributeName="opacity" values="0;.9;0" dur="4s" repeatCount="indefinite"/></path><path d="M320 190 C304 164 336 148 320 120"><animate attributeName="opacity" values="0;.9;0" dur="4s" begin="1.6s" repeatCount="indefinite"/></path></g>
+<circle cx="426" cy="392" r="6" fill="#C9922E"><animate attributeName="cy" values="392;446" dur="1.4s" begin="2.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" dur="1.4s" begin="2.2s" repeatCount="indefinite"/></circle>
+<ellipse cx="426" cy="452" rx="10" ry="3" fill="none" stroke="#C9922E" stroke-width="3" opacity="0"><animate attributeName="rx" values="4;44" dur="1.4s" begin="3.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.8;0" dur="1.4s" begin="3.0s" repeatCount="indefinite"/></ellipse>
+<ellipse cx="86" cy="470" rx="26" ry="9" fill="#5F7A44" transform="rotate(-28 86 470)"/>
+</svg>
+</div>
+<div class="col" style="flex:1;gap:28px">
+<p class="eyebrow rise" style="--i:0;margin:0">Một hình ảnh để bắt đầu</p>
+<h2 class="title rise" style="--i:1">Chén trà đầy thì tràn</h2>
+<div class="rise" style="--i:2"><span class="pill">Việc chính</span> <span class="pill">Học tập</span> <span class="pill">Đam mê</span></div>
+<p class="lead rise" style="--i:3">Ba ấm trà cùng rót vào một chén. Chén vẫn đẹp, nhưng chỉ cần thêm một giọt.</p>
+<div class="card deep rise" style="--i:4"><p class="eyebrow">Câu em tự hỏi</p><p class="lead" style="color:#F4EEDD">Nếu kết quả đã tốt, phần nỗ lực dư ra có thật sự đáng không?</p></div>
+</div>
+</div>
+<div class="foot"><span>Vô Ngã Trà · Trà đàm</span><span>Thư Nguyễn</span></div>
+<aside>1:30-3:00. Hình dung chén trà rót đầy tới miệng. Với người hay cầu toàn, chén thường đầy từ trước khi mình nhận ra: vẫn xong việc, kết quả vẫn tốt, nhưng cái giá là căng thẳng và ngủ kém. Hỏi: nếu kết quả đã tốt, phần nỗ lực dư ra có đáng không? Ý cần nhớ: vấn đề không phải thiếu nỗ lực mà là không chừa chỗ trống trong chén. Chuyển ý: “Ba nhịp việc này cần một đầu óc tỉnh táo.”</aside>
+</section>
+<section id="it-ai">
+<div class="frame"></div>
+<svg viewBox="0 0 240 300" width="240" height="300" data-alt="decorative" style="position:absolute;left:1596px;top:56px" xmlns="http://www.w3.org/2000/svg">
+<g><animateTransform attributeName="transform" type="rotate" values="-2.5 236 4;2.5 236 4;-2.5 236 4" dur="7s" repeatCount="indefinite"/>
+<path d="M240 6 C190 20 150 52 112 98" fill="none" stroke="#7A6A52" stroke-width="5" stroke-linecap="round"/>
+<g fill="#8FA77A"><ellipse cx="204" cy="22" rx="30" ry="9" transform="rotate(-20 204 22)"/><ellipse cx="168" cy="46" rx="30" ry="9" transform="rotate(28 168 46)"/><ellipse cx="136" cy="72" rx="28" ry="8" transform="rotate(-12 136 72)"/><ellipse cx="116" cy="98" rx="26" ry="8" transform="rotate(40 116 98)"/></g>
+<g fill="#5F8A4A"><ellipse cx="222" cy="44" rx="26" ry="8" transform="rotate(42 222 44)"/><ellipse cx="186" cy="72" rx="26" ry="8" transform="rotate(62 186 72)"/><ellipse cx="150" cy="94" rx="24" ry="8" transform="rotate(30 150 94)"/></g>
+</g>
+<ellipse rx="10" ry="4" fill="#8FA77A" opacity="0"><animateMotion path="M150 100 C120 160 190 200 140 290" dur="9s" begin="0s" repeatCount="indefinite" rotate="auto"/><animate attributeName="opacity" values="0;.9;.9;0" dur="9s" begin="0s" repeatCount="indefinite"/></ellipse>
+<ellipse rx="9" ry="3.5" fill="#B8893A" opacity="0"><animateMotion path="M190 80 C230 150 170 220 200 290" dur="9s" begin="4.5s" repeatCount="indefinite" rotate="auto"/><animate attributeName="opacity" values="0;.9;.9;0" dur="9s" begin="4.5s" repeatCount="indefinite"/></ellipse>
+</svg>
+<p class="eyebrow rise" style="--i:0">Cách tiếp cận của em hôm nay</p>
+<h2 class="title rise" style="--i:1">Ít dùng AI, đầu óc là công cụ chính</h2>
+<div class="rule"></div>
+<p class="lead rise" style="--i:2;margin-bottom:40px">Khi không có AI đỡ sức, ba thứ này quyết định em học được đến đâu.</p>
+<div class="row" style="margin-bottom:32px">
+<div class="card rise" style="--i:3"><svg viewBox="0 0 88 88" width="88" height="88" aria-label="Biểu tượng mặt trăng và sao" style="margin-bottom:16px" xmlns="http://www.w3.org/2000/svg"><circle cx="44" cy="44" r="44" fill="#2F4A3A"/><path d="M52 20 A26 26 0 1 0 68 56 A22 22 0 1 1 52 20Z" fill="#F4EEDD"/><circle cx="66" cy="24" r="3" fill="#E0B07A"><animate attributeName="opacity" values="1;.2;1" dur="3s" repeatCount="indefinite"/></circle><circle cx="74" cy="40" r="2.2" fill="#E0B07A"><animate attributeName="opacity" values=".2;1;.2" dur="3s" repeatCount="indefinite"/></circle></svg><h3>Giấc ngủ đủ</h3><p class="body">Phần này xin để anh Nhân nói kỹ hơn.</p></div>
+<div class="card rise" style="--i:4"><svg viewBox="0 0 88 88" width="88" height="88" aria-label="Biểu tượng người đi bộ" style="margin-bottom:16px" xmlns="http://www.w3.org/2000/svg"><circle cx="44" cy="44" r="44" fill="#A4502B"/><g fill="none" stroke="#FBF8EE" stroke-width="5" stroke-linecap="round"><animateTransform attributeName="transform" type="translate" values="0 0;0 -2.5;0 0" dur="1.2s" repeatCount="indefinite"/><circle cx="46" cy="24" r="7" fill="#FBF8EE"/><path d="M46 33 L43 54"/><path d="M45 39 L31 47"/><path d="M45 39 L59 35"/><path d="M43 54 L33 70"/><path d="M43 54 L55 68"/></g></svg><h3>Cơ thể vận động</h3><p class="body">Đi bộ, tập nhẹ mỗi ngày để đầu óc tỉnh táo.</p></div>
+<div class="card rise" style="--i:5"><svg viewBox="0 0 88 88" width="88" height="88" aria-label="Biểu tượng hoa sen" style="margin-bottom:16px" xmlns="http://www.w3.org/2000/svg"><circle cx="44" cy="44" r="44" fill="#3E5E49"/><g fill="#F4EEDD"><ellipse cx="44" cy="46" rx="8" ry="20" transform="rotate(-55 44 62)"/><ellipse cx="44" cy="46" rx="8" ry="20" transform="rotate(55 44 62)"/><ellipse cx="44" cy="44" rx="8" ry="21" transform="rotate(-28 44 62)"/><ellipse cx="44" cy="44" rx="8" ry="21" transform="rotate(28 44 62)"/></g><ellipse cx="44" cy="42" rx="8" ry="21" fill="#E0956F"><animate attributeName="ry" values="21;23;21" dur="3s" repeatCount="indefinite"/></ellipse><path d="M20 66 H68" stroke="#8FA77A" stroke-width="4" stroke-linecap="round"/></svg><h3>Tâm trí không quá tải</h3><p class="body">Bớt nôn nóng, bớt xao nhãng, biết khi nào dừng.</p></div>
+</div>
+<p class="q rise" style="--i:6">Em không chống AI, em chỉ muốn nói về nền tảng.</p>
+<div class="foot"><span>Vô Ngã Trà · Trà đàm</span><span>Thư Nguyễn</span></div>
+<aside>3:00-4:00. Em được chọn cách học ít dùng AI, và thấy rất hợp với chủ đề: khi AI không đỡ sức thì đầu óc và cơ thể là công cụ duy nhất. Em không phản đối AI, chỉ nói rằng người học tốt trước hết cần một đầu óc tỉnh, một giấc ngủ đủ và một tâm trí không quá tải. Chuyển ý: “Vậy em đang định thử mấy việc, và việc đầu tiên là biết mình đi đâu.”</aside>
+</section>
+<section id="muc-tieu" class="alt">
+<div class="frame"></div>
+<svg viewBox="0 0 240 300" width="240" height="300" data-alt="decorative" style="position:absolute;left:1596px;top:56px" xmlns="http://www.w3.org/2000/svg">
+<g><animateTransform attributeName="transform" type="rotate" values="-2.5 236 4;2.5 236 4;-2.5 236 4" dur="7s" repeatCount="indefinite"/>
+<path d="M240 6 C190 20 150 52 112 98" fill="none" stroke="#7A6A52" stroke-width="5" stroke-linecap="round"/>
+<g fill="#8FA77A"><ellipse cx="204" cy="22" rx="30" ry="9" transform="rotate(-20 204 22)"/><ellipse cx="168" cy="46" rx="30" ry="9" transform="rotate(28 168 46)"/><ellipse cx="136" cy="72" rx="28" ry="8" transform="rotate(-12 136 72)"/><ellipse cx="116" cy="98" rx="26" ry="8" transform="rotate(40 116 98)"/></g>
+<g fill="#5F8A4A"><ellipse cx="222" cy="44" rx="26" ry="8" transform="rotate(42 222 44)"/><ellipse cx="186" cy="72" rx="26" ry="8" transform="rotate(62 186 72)"/><ellipse cx="150" cy="94" rx="24" ry="8" transform="rotate(30 150 94)"/></g>
+</g>
+<ellipse rx="10" ry="4" fill="#8FA77A" opacity="0"><animateMotion path="M150 100 C120 160 190 200 140 290" dur="9s" begin="0s" repeatCount="indefinite" rotate="auto"/><animate attributeName="opacity" values="0;.9;.9;0" dur="9s" begin="0s" repeatCount="indefinite"/></ellipse>
+<ellipse rx="9" ry="3.5" fill="#B8893A" opacity="0"><animateMotion path="M190 80 C230 150 170 220 200 290" dur="9s" begin="4.5s" repeatCount="indefinite" rotate="auto"/><animate attributeName="opacity" values="0;.9;.9;0" dur="9s" begin="4.5s" repeatCount="indefinite"/></ellipse>
+</svg>
+<p class="eyebrow rise" style="--i:0">Việc thứ nhất</p>
+<h2 class="title rise" style="--i:1">Mục tiêu rõ, rồi một bước nhỏ để đi</h2>
+<div class="rule"></div>
+<div class="row" style="margin-bottom:32px">
+<div class="card deep rise" style="--i:2"><p class="big" style="color:#E0956F">94</p><h3 style="margin-top:12px">nghiên cứu được tổng hợp</h3><p class="body">Gollwitzer và Sheeran, 2006</p></div>
+<div class="card deep rise" style="--i:3"><p class="big" style="color:#E0956F">8.000+</p><h3 style="margin-top:12px">người tham gia</h3><p class="body">Kết luận: viết sẵn “nếu… thì…” giúp làm được việc nhiều hơn.</p></div>
+</div>
+<div class="card rise" style="--i:4"><span class="pill clay">Ví dụ em định thử</span><p class="q" style="margin-top:16px">Nếu 18:00 tan làm, thì em đi bộ 20 phút trước, rồi mới ngồi vào việc học.</p></div>
+<div class="foot"><span>Nguồn: Gollwitzer và Sheeran (2006), tổng hợp 94 nghiên cứu</span><span>Thư Nguyễn</span></div>
+<aside>4:00-6:00. Mục tiêu mơ hồ thì đầu óc mình lo mãi. Nghiên cứu tổng hợp của Gollwitzer và Sheeran năm 2006 gồm 94 nghiên cứu với hơn 8.000 người: ai viết sẵn “nếu gặp tình huống X thì tôi làm Y” thường làm được việc nhiều hơn người chỉ có ý định. Ví dụ 18:00 là minh họa, đây là cách em định thử, em không phải ngồi quyết định lại mỗi chiều. Chuyển ý: “Có mục tiêu rồi, em cần chỗ để đặt nó vào ngày sống của mình.”</aside>
+</section>
+<section id="thoi-gian">
+<div class="frame"></div>
+<svg viewBox="0 0 240 300" width="240" height="300" data-alt="decorative" style="position:absolute;left:1596px;top:56px" xmlns="http://www.w3.org/2000/svg">
+<g><animateTransform attributeName="transform" type="rotate" values="-2.5 236 4;2.5 236 4;-2.5 236 4" dur="7s" repeatCount="indefinite"/>
+<path d="M240 6 C190 20 150 52 112 98" fill="none" stroke="#7A6A52" stroke-width="5" stroke-linecap="round"/>
+<g fill="#8FA77A"><ellipse cx="204" cy="22" rx="30" ry="9" transform="rotate(-20 204 22)"/><ellipse cx="168" cy="46" rx="30" ry="9" transform="rotate(28 168 46)"/><ellipse cx="136" cy="72" rx="28" ry="8" transform="rotate(-12 136 72)"/><ellipse cx="116" cy="98" rx="26" ry="8" transform="rotate(40 116 98)"/></g>
+<g fill="#5F8A4A"><ellipse cx="222" cy="44" rx="26" ry="8" transform="rotate(42 222 44)"/><ellipse cx="186" cy="72" rx="26" ry="8" transform="rotate(62 186 72)"/><ellipse cx="150" cy="94" rx="24" ry="8" transform="rotate(30 150 94)"/></g>
+</g>
+<ellipse rx="10" ry="4" fill="#8FA77A" opacity="0"><animateMotion path="M150 100 C120 160 190 200 140 290" dur="9s" begin="0s" repeatCount="indefinite" rotate="auto"/><animate attributeName="opacity" values="0;.9;.9;0" dur="9s" begin="0s" repeatCount="indefinite"/></ellipse>
+<ellipse rx="9" ry="3.5" fill="#B8893A" opacity="0"><animateMotion path="M190 80 C230 150 170 220 200 290" dur="9s" begin="4.5s" repeatCount="indefinite" rotate="auto"/><animate attributeName="opacity" values="0;.9;.9;0" dur="9s" begin="4.5s" repeatCount="indefinite"/></ellipse>
+</svg>
+<p class="eyebrow rise" style="--i:0">Việc thứ hai</p>
+<h2 class="title rise" style="--i:1">Bốn cách em định sắp xếp thời gian</h2>
+<div class="rule"></div>
+<div class="row" style="margin-bottom:24px">
+<div class="card rise" style="--i:2;display:flex;gap:24px"><div class="no">1</div><div><h3>Kiểm kê một tuần</h3><p class="body">Ghi lại thời gian thật sự đi đâu, vì cảm giác thường sai.</p></div></div>
+<div class="card rise" style="--i:3;display:flex;gap:24px"><div class="no">2</div><div><h3>Việc khó vào giờ vàng</h3><p class="body">Việc cần suy nghĩ nhất làm lúc đầu óc tỉnh nhất.</p></div></div>
+</div>
+<div class="row" style="margin-bottom:24px">
+<div class="card rise" style="--i:4;display:flex;gap:24px"><div class="no">3</div><div><h3>Mỗi giai đoạn một ưu tiên</h3><p class="body">Không đạt ba đỉnh cùng lúc: một việc dẫn đầu, hai việc giữ nhịp.</p></div></div>
+<div class="card rise" style="--i:5;display:flex;gap:24px"><div class="no">4</div><div><h3>Chừa 20% lịch trống</h3><p class="body">Để đỡ những việc phát sinh mà không phải thức khuya.</p></div></div>
+</div>
+<div class="card deep rise" style="--i:6"><p class="lead" style="color:#F4EEDD">Một việc làm hết sức, hai việc giữ nhịp.</p></div>
+<div class="foot"><span>Vô Ngã Trà · Trà đàm</span><span>Thư Nguyễn</span></div>
+<aside>6:00-8:00. Bốn việc em định thử: một, kiểm kê một tuần; hai, việc khó vào giờ vàng; ba, mỗi giai đoạn một ưu tiên (thi thì học dẫn đầu, dự án gấp thì công việc dẫn đầu, đam mê giữ nhịp nhẹ); bốn, chừa 20% lịch trống. Nói chậm ở 20%, đây là ý người hay cầu toàn khó chấp nhận nhất. Chuyển ý: “Nhưng lịch đẹp mà đầu căng thì cũng vô dụng.”</aside>
+</section>
+<section id="cang-thang" class="alt">
+<div class="frame"></div>
+<svg viewBox="0 0 240 300" width="240" height="300" data-alt="decorative" style="position:absolute;left:1596px;top:56px" xmlns="http://www.w3.org/2000/svg">
+<g><animateTransform attributeName="transform" type="rotate" values="-2.5 236 4;2.5 236 4;-2.5 236 4" dur="7s" repeatCount="indefinite"/>
+<path d="M240 6 C190 20 150 52 112 98" fill="none" stroke="#7A6A52" stroke-width="5" stroke-linecap="round"/>
+<g fill="#8FA77A"><ellipse cx="204" cy="22" rx="30" ry="9" transform="rotate(-20 204 22)"/><ellipse cx="168" cy="46" rx="30" ry="9" transform="rotate(28 168 46)"/><ellipse cx="136" cy="72" rx="28" ry="8" transform="rotate(-12 136 72)"/><ellipse cx="116" cy="98" rx="26" ry="8" transform="rotate(40 116 98)"/></g>
+<g fill="#5F8A4A"><ellipse cx="222" cy="44" rx="26" ry="8" transform="rotate(42 222 44)"/><ellipse cx="186" cy="72" rx="26" ry="8" transform="rotate(62 186 72)"/><ellipse cx="150" cy="94" rx="24" ry="8" transform="rotate(30 150 94)"/></g>
+</g>
+<ellipse rx="10" ry="4" fill="#8FA77A" opacity="0"><animateMotion path="M150 100 C120 160 190 200 140 290" dur="9s" begin="0s" repeatCount="indefinite" rotate="auto"/><animate attributeName="opacity" values="0;.9;.9;0" dur="9s" begin="0s" repeatCount="indefinite"/></ellipse>
+<ellipse rx="9" ry="3.5" fill="#B8893A" opacity="0"><animateMotion path="M190 80 C230 150 170 220 200 290" dur="9s" begin="4.5s" repeatCount="indefinite" rotate="auto"/><animate attributeName="opacity" values="0;.9;.9;0" dur="9s" begin="4.5s" repeatCount="indefinite"/></ellipse>
+</svg>
+<p class="eyebrow rise" style="--i:0">Việc thứ ba</p>
+<h2 class="title rise" style="--i:1">Phần lớn áp lực nằm ở deadline em tự đặt</h2>
+<div class="rule"></div>
+<div class="row" style="gap:48px;align-items:stretch">
+<div class="col" style="width:640px;flex:none">
+<div class="card rise" style="--i:2"><span class="pill">Deadline thật</span><p class="body" style="margin-top:16px">Khách hàng, quy định, hạn đã thỏa thuận với người khác.</p></div>
+<div class="card deep rise" style="--i:3"><span class="pill clay">Deadline tự đặt</span><p class="body" style="margin-top:16px">Phải xong sớm hơn hạn, phải hoàn hảo hơn yêu cầu.</p></div>
+</div>
+<div class="col" style="flex:1">
+<div class="card rise" style="--i:4;display:flex;gap:24px"><div class="no">1</div><div><h3>Mức “đủ tốt”</h3><p class="body">Đặt trước khi bắt đầu, để biết khi nào được phép dừng.</p></div></div>
+<div class="card rise" style="--i:5;display:flex;gap:24px"><div class="no">2</div><div><h3>Giờ dừng cố định</h3><p class="body">Hết giờ là đóng máy, phần còn lại để ngày mai.</p></div></div>
+<div class="card rise" style="--i:6;display:flex;gap:24px"><div class="no">3</div><div><h3>Cắt bớt khi thấy căng</h3><p class="body">Làm nhẹ hoặc bỏ một việc, thay vì cố gồng thêm.</p></div></div>
+</div>
+</div>
+<div class="foot"><span>Vô Ngã Trà · Trà đàm</span><span>Thư Nguyễn</span></div>
+<aside>8:00-10:00. Phần gần bản thân nhất, nói chậm và thật. Em nhận ra phần lớn áp lực không đến từ deadline thật mà từ deadline em tự đặt. Ba công cụ em định thử: mức “đủ tốt” trước khi bắt đầu, giờ dừng cố định mỗi tối, và cắt bớt khi thấy căng. Với người cầu toàn, “đủ tốt” nghe như đầu hàng, nhưng đó chính là điều em cần tập. Chuyển ý: “Còn một thứ lén lút làm em vừa căng vừa mất tập trung: chiếc điện thoại.”</aside>
+</section>
+<section id="dien-thoai" class="dark">
+<div class="frame"></div>
+<svg viewBox="0 0 240 300" width="240" height="300" data-alt="decorative" style="position:absolute;left:1596px;top:56px" xmlns="http://www.w3.org/2000/svg">
+<g><animateTransform attributeName="transform" type="rotate" values="-2.5 236 4;2.5 236 4;-2.5 236 4" dur="7s" repeatCount="indefinite"/>
+<path d="M240 6 C190 20 150 52 112 98" fill="none" stroke="#7A6A52" stroke-width="5" stroke-linecap="round"/>
+<g fill="#8FA77A"><ellipse cx="204" cy="22" rx="30" ry="9" transform="rotate(-20 204 22)"/><ellipse cx="168" cy="46" rx="30" ry="9" transform="rotate(28 168 46)"/><ellipse cx="136" cy="72" rx="28" ry="8" transform="rotate(-12 136 72)"/><ellipse cx="116" cy="98" rx="26" ry="8" transform="rotate(40 116 98)"/></g>
+<g fill="#5F8A4A"><ellipse cx="222" cy="44" rx="26" ry="8" transform="rotate(42 222 44)"/><ellipse cx="186" cy="72" rx="26" ry="8" transform="rotate(62 186 72)"/><ellipse cx="150" cy="94" rx="24" ry="8" transform="rotate(30 150 94)"/></g>
+</g>
+<ellipse rx="10" ry="4" fill="#8FA77A" opacity="0"><animateMotion path="M150 100 C120 160 190 200 140 290" dur="9s" begin="0s" repeatCount="indefinite" rotate="auto"/><animate attributeName="opacity" values="0;.9;.9;0" dur="9s" begin="0s" repeatCount="indefinite"/></ellipse>
+<ellipse rx="9" ry="3.5" fill="#B8893A" opacity="0"><animateMotion path="M190 80 C230 150 170 220 200 290" dur="9s" begin="4.5s" repeatCount="indefinite" rotate="auto"/><animate attributeName="opacity" values="0;.9;.9;0" dur="9s" begin="4.5s" repeatCount="indefinite"/></ellipse>
+</svg>
+<p class="eyebrow rise" style="--i:0">Việc thứ tư</p>
+<h2 class="title rise" style="--i:1">Điện thoại ở đâu, sự chú ý ở đó</h2>
+<div class="rule"></div>
+<div class="row" style="gap:48px;align-items:stretch">
+<div class="card rise" style="--i:2;width:760px;flex:none">
+<p class="body" style="margin-bottom:24px">Ward và cộng sự (2017), gần 800 người: điện thoại trong tầm với làm giảm khả năng tập trung, dù đã tắt.</p>
+<div class="bars">
+<div class="barwrap"><div class="bar" style="--i:0;height:90px"></div><p>Trên bàn</p></div>
+<div class="barwrap"><div class="bar" style="--i:1;height:170px"></div><p>Trong túi</p></div>
+<div class="barwrap"><div class="bar" style="--i:2;height:250px;background:#E0B07A"></div><p>Phòng khác</p></div>
+</div>
+<p class="body" style="margin-top:16px;font-size:24px">Cột cao là tập trung tốt hơn. Minh họa xu hướng, không phải số đo thật.</p>
+</div>
+<div class="col" style="flex:1">
+<div class="card rise" style="--i:3"><h3>Tắt thông báo</h3><p class="body">Bỏ những thông báo không cần thiết.</p></div>
+<div class="card rise" style="--i:4"><h3>Xem theo khung giờ</h3><p class="body">Tin nhắn trả lời vào giờ định sẵn.</p></div>
+<div class="card rise" style="--i:5"><h3>Nôn nóng? Chờ 10 phút</h3><p class="body">Chờ qua cơn nôn nóng rồi hãy xem tin của người khác.</p></div>
+</div>
+</div>
+<div class="foot"><span>Nguồn: Ward et al. (2017), đại học Texas ở Austin</span><span>Thư Nguyễn</span></div>
+<aside>10:00-11:30. Năm 2017 nhóm Adrian Ward làm thí nghiệm với gần 800 người: đặt điện thoại trên bàn, trong túi hoặc ở phòng khác rồi cho làm bài trí nhớ và tập trung. Điện thoại trong tầm với, dù đã tắt, làm khả năng tập trung giảm; để phòng khác thì tốt nhất. Biểu đồ chỉ minh họa xu hướng, hãy nói rõ khi chiếu. Em định thử ba việc: tắt thông báo không cần, xem tin theo khung giờ, và khi nôn nóng xem tin người khác thì chờ 10 phút. Chuyển ý: “Nhưng tắt điện thoại thôi chưa đủ, cơ thể cũng cần được chuẩn bị.”</aside>
+</section>
+<section id="the-duc" class="alt">
+<div class="frame"></div>
+<svg viewBox="0 0 240 300" width="240" height="300" data-alt="decorative" style="position:absolute;left:1596px;top:56px" xmlns="http://www.w3.org/2000/svg">
+<g><animateTransform attributeName="transform" type="rotate" values="-2.5 236 4;2.5 236 4;-2.5 236 4" dur="7s" repeatCount="indefinite"/>
+<path d="M240 6 C190 20 150 52 112 98" fill="none" stroke="#7A6A52" stroke-width="5" stroke-linecap="round"/>
+<g fill="#8FA77A"><ellipse cx="204" cy="22" rx="30" ry="9" transform="rotate(-20 204 22)"/><ellipse cx="168" cy="46" rx="30" ry="9" transform="rotate(28 168 46)"/><ellipse cx="136" cy="72" rx="28" ry="8" transform="rotate(-12 136 72)"/><ellipse cx="116" cy="98" rx="26" ry="8" transform="rotate(40 116 98)"/></g>
+<g fill="#5F8A4A"><ellipse cx="222" cy="44" rx="26" ry="8" transform="rotate(42 222 44)"/><ellipse cx="186" cy="72" rx="26" ry="8" transform="rotate(62 186 72)"/><ellipse cx="150" cy="94" rx="24" ry="8" transform="rotate(30 150 94)"/></g>
+</g>
+<ellipse rx="10" ry="4" fill="#8FA77A" opacity="0"><animateMotion path="M150 100 C120 160 190 200 140 290" dur="9s" begin="0s" repeatCount="indefinite" rotate="auto"/><animate attributeName="opacity" values="0;.9;.9;0" dur="9s" begin="0s" repeatCount="indefinite"/></ellipse>
+<ellipse rx="9" ry="3.5" fill="#B8893A" opacity="0"><animateMotion path="M190 80 C230 150 170 220 200 290" dur="9s" begin="4.5s" repeatCount="indefinite" rotate="auto"/><animate attributeName="opacity" values="0;.9;.9;0" dur="9s" begin="4.5s" repeatCount="indefinite"/></ellipse>
+</svg>
+<p class="eyebrow rise" style="--i:0">Việc thứ năm</p>
+<h2 class="title rise" style="--i:1">Vận động đều, bộ não dẻo dai hơn</h2>
+<div class="rule"></div>
+<div class="row" style="gap:20px;align-items:stretch;margin-bottom:32px">
+<div class="card rise" style="--i:2;padding:28px 28px"><h3>Vận động đều đặn</h3><p class="body">Đi bộ, tập nhẹ mỗi ngày.</p></div>
+<p class="arrow">→</p>
+<div class="card rise" style="--i:3;padding:28px 28px"><h3>BDNF tăng lên</h3><p class="body">Một chất nuôi tế bào thần kinh.</p></div>
+<p class="arrow">→</p>
+<div class="card rise" style="--i:4;padding:28px 28px"><h3>Hồi hải mã dẻo dai hơn</h3><p class="body">Vùng não liên quan đến nhớ.</p></div>
+<p class="arrow">→</p>
+<div class="card deep rise" style="--i:5;padding:28px 28px"><h3>Nhớ và học tốt hơn</h3><p class="body">Điều em cần cho việc học.</p></div>
+</div>
+<div class="card rise" style="--i:6"><span class="pill clay">Lưu ý trung thực</span><p class="body" style="margin-top:16px;color:var(--ink)">Bằng chứng mạnh nhất hiện nay đến từ nghiên cứu trên động vật, nên ở người hãy hiểu đây là xu hướng, không phải lời hứa. Em định thử: đi bộ 20 phút sau giờ làm.</p></div>
+<div class="foot"><span>Nguồn: Liu và Nusslock (2018)</span><span>Thư Nguyễn</span></div>
+<aside>11:30-12:30. Em hay coi thể dục là việc xếp sau cùng. Chuỗi liên hệ em thích: vận động đều làm tăng BDNF, giúp hồi hải mã dẻo dai hơn, mà hồi hải mã liên quan đến nhớ và học. Nói trung thực: bằng chứng mạnh nhất hiện nay đến từ nghiên cứu trên động vật (Liu và Nusslock, 2018), nên ở người là xu hướng. Dù vậy đi bộ hay tập nhẹ mỗi ngày vẫn đáng thử. Chuyển ý: “Để biết mình đang thử có đúng không, em cần một cách theo dõi rất nhẹ.”</aside>
+</section>
+<section id="nhat-ky">
+<div class="frame"></div>
+<svg viewBox="0 0 240 300" width="240" height="300" data-alt="decorative" style="position:absolute;left:1596px;top:56px" xmlns="http://www.w3.org/2000/svg">
+<g><animateTransform attributeName="transform" type="rotate" values="-2.5 236 4;2.5 236 4;-2.5 236 4" dur="7s" repeatCount="indefinite"/>
+<path d="M240 6 C190 20 150 52 112 98" fill="none" stroke="#7A6A52" stroke-width="5" stroke-linecap="round"/>
+<g fill="#8FA77A"><ellipse cx="204" cy="22" rx="30" ry="9" transform="rotate(-20 204 22)"/><ellipse cx="168" cy="46" rx="30" ry="9" transform="rotate(28 168 46)"/><ellipse cx="136" cy="72" rx="28" ry="8" transform="rotate(-12 136 72)"/><ellipse cx="116" cy="98" rx="26" ry="8" transform="rotate(40 116 98)"/></g>
+<g fill="#5F8A4A"><ellipse cx="222" cy="44" rx="26" ry="8" transform="rotate(42 222 44)"/><ellipse cx="186" cy="72" rx="26" ry="8" transform="rotate(62 186 72)"/><ellipse cx="150" cy="94" rx="24" ry="8" transform="rotate(30 150 94)"/></g>
+</g>
+<ellipse rx="10" ry="4" fill="#8FA77A" opacity="0"><animateMotion path="M150 100 C120 160 190 200 140 290" dur="9s" begin="0s" repeatCount="indefinite" rotate="auto"/><animate attributeName="opacity" values="0;.9;.9;0" dur="9s" begin="0s" repeatCount="indefinite"/></ellipse>
+<ellipse rx="9" ry="3.5" fill="#B8893A" opacity="0"><animateMotion path="M190 80 C230 150 170 220 200 290" dur="9s" begin="4.5s" repeatCount="indefinite" rotate="auto"/><animate attributeName="opacity" values="0;.9;.9;0" dur="9s" begin="4.5s" repeatCount="indefinite"/></ellipse>
+</svg>
+<p class="eyebrow rise" style="--i:0">Việc thứ sáu</p>
+<h2 class="title rise" style="--i:1">Nhật ký ba dòng mỗi tối</h2>
+<div class="rule"></div>
+<div class="row" style="gap:48px;align-items:stretch">
+<div class="col" style="width:760px;flex:none">
+<div class="card rise" style="--i:2"><p class="big">46</p><h3 style="margin-top:12px">sinh viên viết 15 phút, 4 ngày liền</h3><p class="body">Pennebaker: nhóm viết đi khám ở trung tâm y tế ít hơn và có dấu hiệu miễn dịch tốt hơn.</p></div>
+<div class="card rise" style="--i:3"><p class="body" style="color:var(--ink)">Nhưng chỉ xả cảm xúc thì chưa đủ. Cần nhìn lại và hiểu điều đã xảy ra.</p></div>
+</div>
+<div class="card deep rise" style="--i:4;flex:1">
+<p class="eyebrow">Bản rút gọn của em</p>
+<div style="display:flex;gap:24px;align-items:center;margin-bottom:24px"><div class="no">1</div><p class="lead" style="color:#F4EEDD">Năng lượng hôm nay mấy trên 10?</p></div>
+<div style="display:flex;gap:24px;align-items:center;margin-bottom:24px"><div class="no">2</div><p class="lead" style="color:#F4EEDD">Điều làm em căng nhất là gì?</p></div>
+<div style="display:flex;gap:24px;align-items:center;margin-bottom:32px"><div class="no">3</div><p class="lead" style="color:#F4EEDD">Ngày mai em cắt hoặc làm nhẹ việc gì?</p></div>
+<p class="body">Đây là bản em tự rút gọn, chưa được kiểm chứng riêng.</p>
+</div>
+</div>
+<div class="foot"><span>Nguồn: Pennebaker; Harvard Health Publishing; APA Monitor (2002)</span><span>Thư Nguyễn</span></div>
+<aside>12:30-13:45. Nhà tâm lý James Pennebaker cho 46 sinh viên viết về điều làm họ căng thẳng, mỗi lần 15 phút, bốn ngày. Nhóm viết đi khám ở trung tâm y tế ít hơn và có dấu hiệu miễn dịch tốt hơn. Nhưng chỉ xả thôi chưa đủ, cần phần nhìn lại và hiểu. Vì thế em tự rút gọn thành nhật ký ba dòng: năng lượng mấy trên 10, điều làm em căng nhất, ngày mai cắt hoặc làm nhẹ việc gì. Nói rõ đây là bản của riêng em, chưa kiểm chứng riêng. Chuyển ý: “Vậy tóm lại, em xin biến chuỗi này thành một thí nghiệm nhỏ.”</aside>
+</section>
+<section id="thu-7-ngay" class="alt">
+<div class="frame"></div>
+<svg viewBox="0 0 240 300" width="240" height="300" data-alt="decorative" style="position:absolute;left:1596px;top:56px" xmlns="http://www.w3.org/2000/svg">
+<g><animateTransform attributeName="transform" type="rotate" values="-2.5 236 4;2.5 236 4;-2.5 236 4" dur="7s" repeatCount="indefinite"/>
+<path d="M240 6 C190 20 150 52 112 98" fill="none" stroke="#7A6A52" stroke-width="5" stroke-linecap="round"/>
+<g fill="#8FA77A"><ellipse cx="204" cy="22" rx="30" ry="9" transform="rotate(-20 204 22)"/><ellipse cx="168" cy="46" rx="30" ry="9" transform="rotate(28 168 46)"/><ellipse cx="136" cy="72" rx="28" ry="8" transform="rotate(-12 136 72)"/><ellipse cx="116" cy="98" rx="26" ry="8" transform="rotate(40 116 98)"/></g>
+<g fill="#5F8A4A"><ellipse cx="222" cy="44" rx="26" ry="8" transform="rotate(42 222 44)"/><ellipse cx="186" cy="72" rx="26" ry="8" transform="rotate(62 186 72)"/><ellipse cx="150" cy="94" rx="24" ry="8" transform="rotate(30 150 94)"/></g>
+</g>
+<ellipse rx="10" ry="4" fill="#8FA77A" opacity="0"><animateMotion path="M150 100 C120 160 190 200 140 290" dur="9s" begin="0s" repeatCount="indefinite" rotate="auto"/><animate attributeName="opacity" values="0;.9;.9;0" dur="9s" begin="0s" repeatCount="indefinite"/></ellipse>
+<ellipse rx="9" ry="3.5" fill="#B8893A" opacity="0"><animateMotion path="M190 80 C230 150 170 220 200 290" dur="9s" begin="4.5s" repeatCount="indefinite" rotate="auto"/><animate attributeName="opacity" values="0;.9;.9;0" dur="9s" begin="4.5s" repeatCount="indefinite"/></ellipse>
+</svg>
+<p class="eyebrow rise" style="--i:0">Lời mời</p>
+<h2 class="title rise" style="--i:1">Thử cùng em 7 ngày</h2>
+<div class="rule"></div>
+<div class="row" style="gap:24px;margin-bottom:32px">
+<div class="card rise" style="--i:2;padding:32px 28px"><div class="no" style="margin-bottom:20px">1</div><h3>Sáng</h3><p class="body">Nhắc một mục tiêu rõ cho ngày.</p></div>
+<div class="card rise" style="--i:3;padding:32px 28px"><div class="no" style="margin-bottom:20px">2</div><h3>Chiều</h3><p class="body">Đi bộ 20 phút sau giờ làm.</p></div>
+<div class="card rise" style="--i:4;padding:32px 28px"><div class="no" style="margin-bottom:20px">3</div><h3>Tối</h3><p class="body">Viết nhật ký ba dòng.</p></div>
+<div class="card rise" style="--i:5;padding:32px 28px"><div class="no" style="margin-bottom:20px">4</div><h3>Khi làm việc sâu</h3><p class="body">Để điện thoại xa bàn.</p></div>
+</div>
+<div class="card deep rise" style="--i:6"><p class="lead" style="color:#F4EEDD">Chọn một trong bốn việc, không cần hết. Lần sau em xin nghe các anh kể.</p></div>
+<div class="foot"><span>Vô Ngã Trà · Trà đàm</span><span>Thư Nguyễn</span></div>
+<aside>13:45-14:30. Em không hứa thay đổi cả đời, chỉ xin thử bảy ngày: sáng nhắc một mục tiêu, chiều đi bộ hai mươi phút, tối viết ba dòng, và để điện thoại xa bàn khi làm việc sâu. Em mời các anh thử một trong bốn việc, không cần hết. Chuyển ý: “Em xin dừng ở đây và xin được nghe các anh.”</aside>
+</section>
+<section id="vong-tron" class="dark">
+<div class="frame"></div>
+<svg viewBox="0 0 240 300" width="240" height="300" data-alt="decorative" style="position:absolute;left:1596px;top:56px" xmlns="http://www.w3.org/2000/svg">
+<g><animateTransform attributeName="transform" type="rotate" values="-2.5 236 4;2.5 236 4;-2.5 236 4" dur="7s" repeatCount="indefinite"/>
+<path d="M240 6 C190 20 150 52 112 98" fill="none" stroke="#7A6A52" stroke-width="5" stroke-linecap="round"/>
+<g fill="#8FA77A"><ellipse cx="204" cy="22" rx="30" ry="9" transform="rotate(-20 204 22)"/><ellipse cx="168" cy="46" rx="30" ry="9" transform="rotate(28 168 46)"/><ellipse cx="136" cy="72" rx="28" ry="8" transform="rotate(-12 136 72)"/><ellipse cx="116" cy="98" rx="26" ry="8" transform="rotate(40 116 98)"/></g>
+<g fill="#5F8A4A"><ellipse cx="222" cy="44" rx="26" ry="8" transform="rotate(42 222 44)"/><ellipse cx="186" cy="72" rx="26" ry="8" transform="rotate(62 186 72)"/><ellipse cx="150" cy="94" rx="24" ry="8" transform="rotate(30 150 94)"/></g>
+</g>
+<ellipse rx="10" ry="4" fill="#8FA77A" opacity="0"><animateMotion path="M150 100 C120 160 190 200 140 290" dur="9s" begin="0s" repeatCount="indefinite" rotate="auto"/><animate attributeName="opacity" values="0;.9;.9;0" dur="9s" begin="0s" repeatCount="indefinite"/></ellipse>
+<ellipse rx="9" ry="3.5" fill="#B8893A" opacity="0"><animateMotion path="M190 80 C230 150 170 220 200 290" dur="9s" begin="4.5s" repeatCount="indefinite" rotate="auto"/><animate attributeName="opacity" values="0;.9;.9;0" dur="9s" begin="4.5s" repeatCount="indefinite"/></ellipse>
+</svg>
+<div class="row" style="gap:64px;align-items:center;height:792px">
+<div class="col" style="flex:1;gap:28px">
+<p class="eyebrow rise" style="--i:0;margin:0">Vòng tròn chia sẻ</p>
+<h2 class="title rise" style="--i:1">Xin mời các anh dùng thêm chén trà</h2>
+<div class="card rise" style="--i:2"><p class="q">Các anh đang cân bằng ba nhịp sống thế nào?</p></div>
+<div class="card rise" style="--i:3"><p class="q">Điều gì giúp các anh hồi sức nhanh nhất?</p></div>
+<div class="card rise" style="--i:4"><p class="q">Các anh cho phép mình “đủ tốt” bằng cách nào?</p></div>
+<p class="lead rise" style="--i:5">Em cảm ơn các anh đã lắng nghe.</p>
+</div>
+<div style="flex:none;width:520px">
+<svg viewBox="0 0 520 480" width="520" height="480" aria-label="Ấm trà đất nung đang bốc hơi nước" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="260" cy="440" rx="200" ry="22" fill="#223A2C"/>
+<path d="M120 300 C60 290 52 388 130 384" fill="none" stroke="#E0956F" stroke-width="18" stroke-linecap="round"/>
+<path d="M388 306 C436 286 462 250 486 232 L498 252 C474 266 450 312 396 350Z" fill="#E0956F"/>
+<ellipse cx="260" cy="330" rx="150" ry="108" fill="#C0653D"/>
+<ellipse cx="260" cy="232" rx="78" ry="18" fill="#9E4B28"/>
+<circle cx="260" cy="210" r="14" fill="#9E4B28"/>
+<path d="M150 322 C180 280 340 280 370 322" fill="none" stroke="#E7A57F" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+<g fill="none" stroke="#F4EEDD" stroke-width="7" stroke-linecap="round" opacity=".7">
+<path d="M486 224 C464 190 504 168 482 130"><animate attributeName="opacity" values="0;.8;0" dur="4s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 10;0 -18" dur="4s" repeatCount="indefinite"/></path>
+<path d="M240 190 C220 158 262 138 240 100"><animate attributeName="opacity" values="0;.8;0" dur="4s" begin="1.4s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 10;0 -18" dur="4s" begin="1.4s" repeatCount="indefinite"/></path>
+</g>
+</svg>
+</div>
+</div>
+<div class="foot"><span>Vô Ngã Trà · Trà đàm</span><span>Thư Nguyễn</span></div>
+<aside>14:30-15:00. Mời mọi người dùng thêm trà. Ba câu hỏi cho vòng tròn: các anh đang cân bằng ba nhịp sống thế nào; điều gì giúp hồi sức nhanh nhất; các anh cho phép mình “đủ tốt” bằng cách nào. Dừng lại hai nhịp sau câu đầu, đừng vội nói tiếp. Cuối cùng: “Em cảm ơn các anh đã lắng nghe.”</aside>
+</section>
+</div>
+<div id="ui"><button id="prev" aria-label="Slide trước">&#8592;</button><span id="count"></span><button id="next" aria-label="Slide sau">&#8594;</button><button id="fs" aria-label="Toàn màn hình">&#9974;</button></div>
+<script>
+(function(){
+var stage=document.getElementById('stage');
+var slides=Array.prototype.slice.call(stage.querySelectorAll('section'));
+var count=document.getElementById('count');
+var cur=-1;
+function fit(){var s=Math.min(window.innerWidth/1920,window.innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+s+')';}
+function show(n){
+  n=Math.max(0,Math.min(slides.length-1,n));
+  if(n===cur)return;
+  if(cur>=0)slides[cur].classList.remove('active');
+  cur=n;
+  var el=slides[n];
+  el.classList.add('active');
+  var svgs=el.querySelectorAll('svg');
+  for(var i=0;i<svgs.length;i++){try{svgs[i].setCurrentTime(0);}catch(e){}}
+  count.textContent=(n+1)+' / '+slides.length;
+  if(history.replaceState)history.replaceState(null,'','#'+(n+1));
+}
+function next(){show(cur+1)}
+function prev(){show(cur-1)}
+window.addEventListener('resize',fit);
+window.addEventListener('keydown',function(e){
+  var k=e.key;
+  if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();next();}
+  else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){e.preventDefault();prev();}
+  else if(k==='Home')show(0);
+  else if(k==='End')show(slides.length-1);
+  else if(k==='f'||k==='F')toggleFs();
+});
+function toggleFs(){
+  if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
+  else document.exitFullscreen&&document.exitFullscreen();
+}
+document.getElementById('next').onclick=function(e){e.stopPropagation();next();};
+document.getElementById('prev').onclick=function(e){e.stopPropagation();prev();};
+document.getElementById('fs').onclick=function(e){e.stopPropagation();toggleFs();};
+stage.addEventListener('click',function(e){
+  var r=document.body.getBoundingClientRect();
+  if(e.clientX<r.width*0.3)prev();else next();
+});
+var x0=null;
+window.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+window.addEventListener('touchend',function(e){
+  if(x0===null)return;
+  var dx=e.changedTouches[0].clientX-x0;x0=null;
+  if(dx<-50)next();else if(dx>50)prev();
+},{passive:true});
+window.addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n)show(n-1);});
+fit();
+var start=parseInt(location.hash.slice(1),10);
+show(start?start-1:0);
+})();
+</script>
+</body>
+</html>
