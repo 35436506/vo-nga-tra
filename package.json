@@ -1,0 +1,8 @@
+{
+  "name": "slides-vo-nga-tra",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Slide trà đàm Vô Ngã Trà - Thư Nguyễn",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
